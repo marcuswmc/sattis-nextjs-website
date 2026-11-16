@@ -4,7 +4,7 @@ import filterAvailableTimes, { TimeRule } from "./availableTimeUtils";
 const ALLOWED_MONDAY = [""];
 const BLOCKED_DAYS = [""];
 const ANDRE_BLOCKED_DAYS = ["2026-10-03"];
-const JI_BLOCKED_DAYS = [""];
+const JI_BLOCKED_DAYS = ["2026-11-17", "2026-11-18", "2026-12-08"];
 const PAULINHA_BLOCKED_DAYS = ["2026-11-21"];
 
 export function isDateDisabled(
