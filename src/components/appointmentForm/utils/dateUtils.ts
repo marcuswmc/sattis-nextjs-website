@@ -1,8 +1,8 @@
 import { format } from "date-fns";
 import filterAvailableTimes, { TimeRule } from "./availableTimeUtils";
 
-const ALLOWED_MONDAY = [""];
-const BLOCKED_DAYS = [""];
+const ALLOWED_MONDAY = ["2026-12-21", "2026-12-28"];
+const BLOCKED_DAYS = ["2026-12-01", "2026-12-08"];
 const ANDRE_BLOCKED_DAYS = ["2026-10-03"];
 const JI_BLOCKED_DAYS = ["2026-11-17", "2026-11-18", "2026-12-08"];
 const PAULINHA_BLOCKED_DAYS = ["2026-11-21"];
@@ -71,8 +71,8 @@ export function getFilteredTimes(
 ): string[] {
   // Global Default rules. Adjust or extend as needed.
   const GLOBAL_DEFAULT_RULES: TimeRule[] = [
-    { allowRanges: [{ from: "09:30", to: "12:30" }],
-      days: ["2026-06-22"] },
+    { blockRanges: [{ from: "14:30", to: "19:45" }],
+      days: ["2026-12-24", "2026-12-31"] },
   ];
 
   // Default rules per professional. Adjust or extend as needed.
