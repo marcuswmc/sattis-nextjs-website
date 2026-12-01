@@ -2,7 +2,7 @@ import { format } from "date-fns";
 import filterAvailableTimes, { TimeRule } from "./availableTimeUtils";
 
 const ALLOWED_MONDAY = ["2026-12-21", "2026-12-28"];
-const BLOCKED_DAYS = ["2026-12-01", "2026-12-08"];
+const BLOCKED_DAYS = ["2026-12-01", "2026-12-08", "2026-12-25", "2026-12-26", "2027-01-01", "2027-01-02"];
 const ANDRE_BLOCKED_DAYS = ["2026-10-03"];
 const JI_BLOCKED_DAYS = ["2026-11-17", "2026-11-18", "2026-12-08"];
 const PAULINHA_BLOCKED_DAYS = ["2026-11-21"];

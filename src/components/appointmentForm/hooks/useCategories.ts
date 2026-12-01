@@ -18,9 +18,9 @@ export function useCategories() {
           throw new Error("Erro ao buscar categorias");
         }
 
-        const data = await response.json();
+        const data: Category[] = await response.json();
         // Retorna apenas a primeira categoria
-        setCategories(data.length > 0 ? [data[0]] : []);
+        setCategories([data[0], data[2]].filter(Boolean));
       } catch (error) {
         console.error("Erro ao buscar categorias:", error);
         toast.error("Erro ao carregar categorias");

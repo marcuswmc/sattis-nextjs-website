@@ -64,6 +64,7 @@ export default function CategoryStep({
               >
                 {category.name}
               </Button>
+              
             ))
           ) : (
             <p className="text-sm text-muted-foreground flex flex-col items-center justify-center">
@@ -95,6 +96,16 @@ export default function CategoryStep({
               </div>
             </PopoverContent>
           </Popover>
+
+          <Button
+            variant="outline"
+            className="text-foreground border-border bg-gray-900 hover:bg-accent hover:text-accent-foreground grid"
+          >
+            <Link href={"https://wa.me/351915003454"} target="_blank">
+                Piercing
+            </Link>
+            
+          </Button>
         </div>
 
         <Button
