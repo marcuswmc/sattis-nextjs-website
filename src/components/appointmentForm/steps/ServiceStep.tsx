@@ -17,6 +17,7 @@ interface ServiceStepProps {
   services: Service[];
   selectedService: string;
   onSelectService: (serviceId: string) => void;
+  showColourService?: boolean;
   onNext: () => void;
   onBack: () => void;
 }
@@ -25,6 +26,7 @@ export default function ServiceStep({
   services,
   selectedService,
   onSelectService,
+  showColourService = false,
   onNext,
   onBack,
 }: ServiceStepProps) 
@@ -72,6 +74,7 @@ export default function ServiceStep({
                 </div>
               </Button>
             ))}
+            {showColourService && (
             <Button
                 key={"colour-service-01"}
                 className={`py-12 px-4 bg-gray-900 text-foreground rounded-md border border-border hover:bg-accent hover:text-accent-foreground`}
@@ -88,6 +91,7 @@ export default function ServiceStep({
 
                 </Link>
               </Button>
+            )}
 
           </div>
         </ScrollArea>

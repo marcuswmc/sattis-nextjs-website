@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Professional, Service } from "@/hooks/appointments-context";
 import { CustomerFormData, useAppointmentSchema } from "../types";
 import { useTranslations } from "next-intl";
+import { getServiceOrder } from "../config/serviceOrder";
 
 interface UseAppointmentFormParams {
   services: Service[];
@@ -27,7 +28,10 @@ export function useAppointmentForm({ services, professionals }: UseAppointmentFo
 
   // Serviços filtrados pela categoria selecionada
   const filteredServices = useMemo(
-    () => services.filter((service) => service.category === selectedCategory),
+    () =>
+      services
+        .filter((service) => service.category === selectedCategory)
+        .sort((a, b) => getServiceOrder(a._id) - getServiceOrder(b._id)),
     [services, selectedCategory]
   );
 

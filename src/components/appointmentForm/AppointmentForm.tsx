@@ -60,6 +60,14 @@ export default function AppointmentForm() {
     date: formData.date,
   });
 
+  // Coloração (via WhatsApp) só é oferecida na categoria Cabeleireiro
+  const selectedCategoryName = categories.find((c) => c._id === selectedCategory)?.name ?? "";
+  const isHairdresserCategory = selectedCategoryName
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .includes("cabeleireir");
+
   const selectedProfessionalName = professionals?.find((p) => p._id === selectedProfessional)?.name;
   const filteredAvailableTimes = getFilteredTimes(
     availableTimes,
@@ -120,6 +128,7 @@ export default function AppointmentForm() {
               services={filteredServices}
               selectedService={selectedService}
               onSelectService={setSelectedService}
+              showColourService={isHairdresserCategory}
               onNext={handleNextStep}
               onBack={handleBackStep}
             />
