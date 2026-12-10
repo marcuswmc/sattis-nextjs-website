@@ -28,7 +28,6 @@ export default function AppointmentForm() {
     services,
     professionals,
     fetchServicesAndProfessionals,
-    fetchAppointments,
   } = useAppointments();
 
   const { categories, loading: loadingCategories } = useCategories();
@@ -78,8 +77,7 @@ export default function AppointmentForm() {
   // Inicializa dados necessários
   useEffect(() => {
     fetchServicesAndProfessionals(undefined);
-    fetchAppointments(undefined);
-  }, [fetchServicesAndProfessionals, fetchAppointments]);
+  }, [fetchServicesAndProfessionals]);
 
   // Reseta horário quando muda profissional ou serviço
   useEffect(() => {
