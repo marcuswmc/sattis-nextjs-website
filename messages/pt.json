@@ -102,7 +102,9 @@
     "date-time-step": {
       "title": "Escolha uma data e horário.",
       "note-message": "Escolha o dia e em seguida defina o horário de sua preferência.",
-      "no-time-message": "Nenhum horário disponível para esta data."
+      "no-time-message": "Nenhum horário disponível para esta data.",
+      "days-error-message": "Não foi possível carregar os dias disponíveis.",
+      "days-retry-btn": "Tentar de novo"
     },
     "customer-data-step": {
       "title": "Preencha com seus dados para confirmar a sua marcação",

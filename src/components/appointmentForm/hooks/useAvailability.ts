@@ -36,21 +36,8 @@ export function useAvailability({ serviceId, professionalId, date }: UseAvailabi
 
         const times: string[] = await response.json();
 
-        // Filtra horários passados se for hoje
-        const now = new Date();
-        const selectedDate = new Date(date);
-        const isToday = now.toDateString() === selectedDate.toDateString();
-
-        const filteredTimes = isToday
-          ? times.filter((timeStr) => {
-              const [hours, minutes] = timeStr.split(":").map(Number);
-              const timeDate = new Date(date);
-              timeDate.setHours(hours, minutes, 0, 0);
-              return timeDate > now;
-            })
-          : times;
-
-        setAvailableTimes(filteredTimes);
+        // A API já só devolve horas futuras, na hora de Lisboa
+        setAvailableTimes(times);
       } catch (error) {
         console.error("Erro ao buscar disponibilidade:", error);
         setAvailableTimes([]);
