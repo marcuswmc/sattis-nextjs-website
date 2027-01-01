@@ -102,7 +102,9 @@
     "date-time-step": {
       "title": "Choose a date and time.",
       "note-message": "Choose the day and then set your preferred time.",
-      "no-time-message": "No available times for this date."
+      "no-time-message": "No available times for this date.",
+      "days-error-message": "Could not load the available days.",
+      "days-retry-btn": "Try again"
     },
     "customer-data-step": {
       "title": "Fill in your details to confirm your booking",

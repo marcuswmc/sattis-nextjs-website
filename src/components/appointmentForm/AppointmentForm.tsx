@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAppointments } from "@/hooks/appointments-context";
 import { useCategories } from "./hooks/useCategories";
 import { useAppointmentForm } from "./hooks/useAppointmentForm";
 import { useAvailability } from "./hooks/useAvailability";
-import { isDateDisabled, getFilteredTimes } from "./utils/dateUtils";
+import { useClosedDates } from "./hooks/useClosedDates";
 import CategoryStep from "./steps/CategoryStep";
 import ServiceStep from "./steps/ServiceStep";
 import ProfessionalStep from "./steps/ProfessionalStep";
@@ -59,6 +59,9 @@ export default function AppointmentForm() {
     date: formData.date,
   });
 
+  const [calendarMonth, setCalendarMonth] = useState(() => new Date());
+  const closedDates = useClosedDates(selectedProfessional, calendarMonth);
+
   // Coloração (via WhatsApp) só é oferecida na categoria Cabeleireiro
   const selectedCategoryName = categories.find((c) => c._id === selectedCategory)?.name ?? "";
   const isHairdresserCategory = selectedCategoryName
@@ -66,13 +69,6 @@ export default function AppointmentForm() {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .includes("cabeleireir");
-
-  const selectedProfessionalName = professionals?.find((p) => p._id === selectedProfessional)?.name;
-  const filteredAvailableTimes = getFilteredTimes(
-    availableTimes,
-    selectedProfessionalName,
-    formData.date
-  );
 
   // Inicializa dados necessários
   useEffect(() => {
@@ -164,8 +160,13 @@ export default function AppointmentForm() {
             <DateTimeStep
               formDate={formData.date}
               onChangeDate={handleDateChange}
-              isDateDisabled={(date) => isDateDisabled(date, [], professionals?.find(p => p._id === selectedProfessional)?.name)}
-              availableTimes={filteredAvailableTimes}
+              isDateDisabled={closedDates.isDateDisabled}
+              month={calendarMonth}
+              onMonthChange={setCalendarMonth}
+              loadingDays={closedDates.loading}
+              daysFailed={closedDates.failed}
+              onRetryDays={closedDates.retry}
+              availableTimes={availableTimes}
               loadingTimes={loadingTimes}
               selectedTime={selectedTime}
               onSelectTime={setSelectedTime}

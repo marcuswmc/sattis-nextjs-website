@@ -18,6 +18,11 @@ interface DateTimeStepProps {
   formDate: string;
   onChangeDate: (date: string) => void;
   isDateDisabled: (d: Date) => boolean;
+  month: Date;
+  onMonthChange: (month: Date) => void;
+  loadingDays: boolean;
+  daysFailed: boolean;
+  onRetryDays: () => void;
   availableTimes: string[];
   loadingTimes: boolean;
   selectedTime: string;
@@ -31,6 +36,11 @@ export default function DateTimeStep({
   formDate,
   onChangeDate,
   isDateDisabled,
+  month,
+  onMonthChange,
+  loadingDays,
+  daysFailed,
+  onRetryDays,
   availableTimes,
   loadingTimes,
   selectedTime,
@@ -69,10 +79,22 @@ export default function DateTimeStep({
               }
             }}
             disabled={isDateDisabled}
+            month={month}
+            onMonthChange={onMonthChange}
             locale={pt}
-            className="w-full"
+            className={`w-full ${loadingDays ? "animate-pulse" : ""}`}
+            aria-busy={loadingDays}
           />
         </div>
+
+        {daysFailed && (
+          <div role="alert" className="mt-4 flex items-center justify-between gap-4 text-sm text-foreground">
+            <p>{t('date-time-step.days-error-message')}</p>
+            <Button variant="outline" size="sm" className="bg-gray-900" onClick={onRetryDays}>
+              {t('date-time-step.days-retry-btn')}
+            </Button>
+          </div>
+        )}
 
         {formDate && (
           <div className="relative mt-6">
